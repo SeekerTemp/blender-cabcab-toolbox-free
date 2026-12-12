@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+# paid third-party add-on, never published
+SimpleBake*
+*.zip
+# originals live on their own branches
+/*.py
