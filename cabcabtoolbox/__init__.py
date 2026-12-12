@@ -39,8 +39,10 @@ def _mod(mid):
     if mid not in _loaded:
         try:
             _loaded[mid] = importlib.import_module(f"{__package__}.modules.{mid}")
+        except ModuleNotFoundError:
+            _loaded[mid] = None                       # not shipped in this branch
         except Exception:
-            traceback.print_exc(); print(f"[CabCab] module {mid} not available"); _loaded[mid] = None
+            traceback.print_exc(); print(f"[CabCab] module {mid} failed to load"); _loaded[mid] = None
     return _loaded[mid]
 
 
